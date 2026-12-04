@@ -1,0 +1,16 @@
+# Opcional: MySQL local para usar el perfil "mysql"
+#   docker compose up -d
+#   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: delicias-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: delicias
+    ports:
+      - "3306:3306"
+    volumes:
+      - delicias-data:/var/lib/mysql
+volumes:
+  delicias-data:
